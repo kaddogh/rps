@@ -25,19 +25,13 @@ function getComputerChoice() {
 
     switch (randomIndex) {
         case 0: 
-        return "rock";
-        break;
-
+          return "rock";
         case 1: 
-        return "paper";
-        break;
-
+          return "paper";
         case 2: 
-        return "scissors";
-        break;
-
+          return "scissors";
         default:
-            return "Unexpected Entry"
+          throw new Error(`Unexpected randomIndex: ${randomIndex}`)
     }
 }
 
@@ -61,62 +55,74 @@ function playRound(computerChoice, humanChoice) {
 
     if (computerChoice === r && humanChoice === r) {
         console.log(`It is a tie. ${r} cannot beat ${r}`)
+        return "tie"
     } else if (computerChoice === r && humanChoice === p) {
-        humanScore += 1
         console.log(`${p} beats ${r}. You won!`)
+        return "win"
     } else if (computerChoice === r && humanChoice === s) {
-        computerScore += 1
         console.log(`${s} cannot beat ${r}. You lost.`)
+        return "loss"
     } else if (computerChoice === p && humanChoice === p) {
-        
         console.log(`It is a tie. ${p} cannot beat ${p}`)
+        return "tie"
     } else if (computerChoice === p && humanChoice === s) {
-        humanScore += 1
         console.log(`${s} beats ${p}. You won!`)
+        return "win"
     } else if (computerChoice === p && humanChoice === r) {
-        computerScore += 1
         console.log(`${r} cannot beat ${p}. You lost.`)
+        return "loss"
     } else if (computerChoice === s && humanChoice === r) {
-        humanScore += 1
         console.log(`${r} beats ${s}. You won!`)
+        return "win"
     } else if (computerChoice === s && humanChoice === p) {
-        computerScore += 1
         console.log(`${p} cannot beat ${s}. You lost.`)
+        return "loss"
     } else if (computerChoice === s && humanChoice === s) {
-        
         console.log(`${s} cannot beat ${s}. It is a tie.!`)
+        return "tie"
     }
 }
 
 
 
-let humanScore = 0
-let computerScore = 0
+
 
 // put all the helper functions in an overriding function to play the game
 
 function playGame(rounds) {
 
-
-
-
+let humanScore = 0
+let computerScore = 0
 
 for ( let i = 0; i < rounds; i++) {
     const computerChoice = getComputerChoice()
     const humanChoice = getHumanChoice()
     let currentAnswer = playRound(computerChoice, humanChoice)
-    console.log(currentAnswer)
+    
+    if (currentAnswer === "win") {
+
+        humanScore += 1
+        
+        
+    } else if (currentAnswer === "loss") {
+        computerScore += 1
+        
+    } else if (currentAnswer === "tie") {
+        
+    }
 } 
 
 
 if (humanScore > computerScore) {
 
-    return `You won!.\nYour Score: ${humanScore}\nComputerScore: ${computerScore}`
+    console.log(`You won the game!\nYour Score: ${humanScore}\nComputer Score: ${computerScore}`)
+} else if (computerScore > humanScore){
+    console.log(`You lost the game.\nYour Score: ${humanScore}\nComputer Score: ${computerScore}`)
 } else {
-    return `You lost!.\nYour Score: ${humanScore}\nComputerScore: ${computerScore}`
+    console.log(`The game is a tie.\nYour Score: ${humanScore}\nComputer Score: ${computerScore}`)
 }
 
 
 }
 
-playGame(3)
+playGame(5)
