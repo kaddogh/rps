@@ -90,31 +90,33 @@ function playRound(computerChoice, humanChoice) {
 
 
 
-
-
 let humanScore = 0
 let computerScore = 0
+
 // put all the helper functions in an overriding function to play the game
 
 function playGame(rounds) {
 
 
-const computerChoice = getComputerChoice()
-const humanChoice = getHumanChoice()
+
 
 
 for ( let i = 0; i < rounds; i++) {
-
-   let currentAnswer = playRound(computerChoice, humanChoice)
-   console.log(currentAnswer)
+    const computerChoice = getComputerChoice()
+    const humanChoice = getHumanChoice()
+    let currentAnswer = playRound(computerChoice, humanChoice)
+    console.log(currentAnswer)
 } 
 
 
+if (humanScore > computerScore) {
 
+    return `You won!.\nYour Score: ${humanScore}\nComputerScore: ${computerScore}`
+} else {
+    return `You lost!.\nYour Score: ${humanScore}\nComputerScore: ${computerScore}`
+}
 
-console.log("Your Score:", humanScore)
-console.log("Computer Score:", computerScore)
 
 }
 
-playGame(5)
+playGame(3)
